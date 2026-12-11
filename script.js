@@ -1,2 +1,35 @@
-const button=document.getElementById('surpriseBtn');const wish=document.getElementById('wish');const confetti=document.getElementById('confetti');
-button.addEventListener('click',()=>{const opening=wish.hidden;wish.hidden=!opening;button.textContent=opening?'YOUR WISH IS OPEN ♡':'OPEN YOUR BIRTHDAY WISH　✧';if(opening){const symbols=['♡','✦','♥','✧','✿'];for(let i=0;i<30;i++){const p=document.createElement('span');p.className='piece';p.textContent=symbols[Math.floor(Math.random()*symbols.length)];p.style.left=Math.random()*100+'%';p.style.animationDelay=Math.random()*1.1+'s';confetti.appendChild(p);setTimeout(()=>p.remove(),2700)}wish.scrollIntoView({behavior:'smooth',block:'center'})}});
+document.addEventListener('DOMContentLoaded', () => {
+  const surpriseBtn = document.getElementById('surpriseBtn');
+  const wishBox = document.getElementById('wish');
+  const confettiContainer = document.getElementById('confetti');
+
+  if (surpriseBtn && wishBox) {
+    surpriseBtn.addEventListener('click', () => {
+      wishBox.hidden = false;
+      surpriseBtn.textContent = 'HAPPY 20TH BIRTHDAY, RACHANA ♡';
+      launchConfetti();
+    });
+  }
+
+  function launchConfetti() {
+    const symbols = ['♡', '♥', '✧', '✿', '✨'];
+    const colors = ['#f7c6d6', '#e87a9f', '#f3d5a5', '#fff7fa'];
+
+    for (let i = 0; i < 45; i++) {
+      const piece = document.createElement('span');
+      piece.className = 'confetti-piece';
+      piece.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      piece.style.left = Math.random() * 100 + 'vw';
+      piece.style.color = colors[Math.floor(Math.random() * colors.length)];
+      piece.style.fontSize = (Math.random() * 14 + 12) + 'px';
+      piece.style.animationDuration = (Math.random() * 2.5 + 2.5) + 's';
+      piece.style.animationDelay = (Math.random() * 0.6) + 's';
+
+      confettiContainer.appendChild(piece);
+
+      setTimeout(() => {
+        piece.remove();
+      }, 5500);
+    }
+  }
+});
